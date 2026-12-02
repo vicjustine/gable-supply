@@ -21,3 +21,24 @@ jobs:
         - name: Review dependency changes
           uses: actions/dependency-review-action@v5
 
+  sbom:
+    name: Publish SBOM
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/checkout@v7
+    - name: Generate the bill of materials
+      uses: anchore/sbom-action@v0
+      with:
+        path: .
+        format: spdx-json
+        artifact-name: sbom.spdx.json
+        output-file: sbom.spdx.json
+    - name: Summarise what shipped
+      run:  |
+        echo "### Bill of materials" >> "$GitHUB_STEP_SUMMARY"
+        echo "" >> "$GITHUB_STEP_SUMMARY" 
+        echo "Generated for commit ${{ github.sha }}." >> "$GITHUB_STEP_SUMMARY" 
+
