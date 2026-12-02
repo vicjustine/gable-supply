@@ -38,7 +38,7 @@ jobs:
         output-file: sbom.spdx.json
     - name: Summarise what shipped
       run:  |
-        echo "### Bill of materials" >> "$GitHUB_STEP_SUMMARY"
+        echo "### Bill of materials" >> "$GITHUB_STEP_SUMMARY"
         echo "" >> "$GITHUB_STEP_SUMMARY" 
         echo "Generated for commit ${{ github.sha }}." >> "$GITHUB_STEP_SUMMARY" 
 
